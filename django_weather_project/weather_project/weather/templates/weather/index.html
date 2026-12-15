@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Django Weather App</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'weather/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather Finder</h1>
+        <p class="subtitle">Powered by OpenWeatherMap Free API</p>
+
+        <form method="POST" class="search-form">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter city name (e.g. Bengaluru)"
+                   value="{{ city_searched|default:'' }}" required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if error %}
+            <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+            <div class="weather-card">
+                <h2>{{ weather.city }}, {{ weather.country }}</h2>
+                <img src="{{ weather.icon_url }}" alt="{{ weather.description }}">
+                <p class="temp">{{ weather.temperature }}&deg;C</p>
+                <p class="desc">{{ weather.description }}</p>
+                <div class="details">
+                    <div><strong>Feels like:</strong> {{ weather.feels_like }}&deg;C</div>
+                    <div><strong>Humidity:</strong> {{ weather.humidity }}%</div>
+                    <div><strong>Pressure:</strong> {{ weather.pressure }} hPa</div>
+                    <div><strong>Wind Speed:</strong> {{ weather.wind_speed }} m/s</div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
